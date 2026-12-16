@@ -49,7 +49,7 @@ Packages are opt-in per machine. Do not stow a package, or call it "missing", un
 - **starship**: a bracketed-segment prompt config.
 
 - **scripts**: personal scripts, linked into `~/.local/bin` (on PATH). Put any new script here as `scripts/.local/bin/<name>`, `chmod +x` it, then `stow -t ~ -R scripts`.
-  - `raise-or-run <window-class> <command...>`: focus the app's window if it is open, otherwise start it (uses `kdotool`, so KDE Plasma only). On KDE, Meta+Return runs `raise-or-run herdr-app herdr-app` through `~/.local/share/applications/net.local.foot-dropdown.desktop` (the file name is old; `kglobalshortcutsrc` binds the shortcut to it by that name, so change only its `Exec=`). These KDE files are not in the repo.
+  - `raise-or-run <window-class> <command...>`: toggle an app like a taskbar click: start it if not running, minimize it if focused, otherwise restore and focus it (uses `kdotool`, so KDE Plasma only). On KDE, Meta+Return runs `raise-or-run herdr-app herdr-app` through `~/.local/share/applications/net.local.foot-dropdown.desktop` (the file name is old; `kglobalshortcutsrc` binds the shortcut to it by that name, so change only its `Exec=`). These KDE files are not in the repo.
 
 ## Rules when editing
 
