@@ -16,6 +16,8 @@ Repo: https://github.com/rajabilal555/.dotfiles
 | fish       | `~/.config/fish`          |
 | zsh        | `~/.zshrc`                |
 | starship   | `~/.config/starship.toml` |
+| vim        | `~/.vimrc`, `~/.ideavimrc` |
+| scripts    | `~/.local/bin/*` (personal scripts) |
 
 Other packages in this repo (background, windows, etc.) can be stowed separately when needed.
 

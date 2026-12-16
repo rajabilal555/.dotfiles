@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Focus an app's window if it is open, otherwise start it.
+#
+#   raise-or-run <window-class> <command> [args...]
+#   raise-or-run herdr-app herdr-app        # bound to Meta+Return in KDE
+#
+# Find a window's class with:  kdotool getwindowclassname $(kdotool getactivewindow)
+# Needs kdotool (KDE Plasma / KWin).
+set -euo pipefail
+
+if (( $# < 2 )); then
+    echo "usage: raise-or-run <window-class> <command> [args...]" >&2
+    exit 2
+fi
+
+class="$1"; shift
+
+win=$(kdotool search --class "^${class}\$" | head -n1 || true)
+
+if [[ -n "$win" ]]; then
+    kdotool windowactivate "$win"
+else
+    exec "$@"
+fi
