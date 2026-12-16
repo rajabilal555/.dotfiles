@@ -68,6 +68,9 @@ if (( $+commands[yarn] )); then
   zinit snippet OMZP::yarn
 fi
 
+# Lerd (and other user-installed) completions; must be on fpath before compinit
+fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
+
 autoload -Uz compinit && compinit
 zinit cdreplay -q
 
@@ -124,7 +127,6 @@ alias pnrm='pnpm remove'
 
 # Shell integrations
 command -v fzf >/dev/null && source <(fzf --zsh)
-command -v zoxide >/dev/null && eval "$(zoxide init zsh --cmd cd)"
 command -v starship >/dev/null && eval "$(starship init zsh)"
 
 # Zellij auto-start in foot / ghostty
@@ -144,3 +146,21 @@ upall() {
     && fwupdmgr refresh --force \
     && fwupdmgr update
 }
+
+# Lerd ships a `laravel` shim that runs the old Composer installer.
+export PATH="$HOME/.local/share/lerd/bin:$PATH"
+
+# Rust Laravel CLI must be the first `laravel` on PATH.
+# env.sh will not reorder the directory when it is already present.
+[[ -f "$HOME/.config/laravel-cli/env.sh" ]] && . "$HOME/.config/laravel-cli/env.sh"
+path=("$HOME/.laravel/bin" $path)
+
+
+
+# Claude Code: personal = default (~/.claude), work = separate profile
+alias claude-work='CLAUDE_CONFIG_DIR=$HOME/.claude-work claude'
+
+export CHROME_EXECUTABLE=/usr/sbin/brave-browser
+
+# zoxide must be initialized last (its doctor check warns otherwise)
+command -v zoxide >/dev/null && eval "$(zoxide init zsh --cmd cd)"

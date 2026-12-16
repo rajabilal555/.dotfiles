@@ -35,7 +35,6 @@ nmap <C-l> :bnext <CR>
 nmap <C-h> :bprev <CR>
 
 
-
 nnoremap <leader>ff workbench.action.quickOpen
 nnoremap <leader>fp workbench.action.openRecent
 

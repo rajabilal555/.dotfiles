@@ -29,3 +29,7 @@ end
 set -gx PNPM_HOME "$HOME/.local/share/pnpm"
 fish_add_path $PNPM_HOME/bin
 # pnpm end
+
+# Rust Laravel CLI must be the first `laravel` on PATH (lerd ships an old shim).
+# config.fish runs after conf.d/, so this wins over lerd.fish. Same order as .zshrc.
+fish_add_path --path --move $HOME/.laravel/bin

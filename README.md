@@ -24,7 +24,8 @@ Zsh stack: **Zinit** (plugins) + **Starship** (prompt). Install Starship on the 
 ## First-time setup
 
 ```bash
-cd ~/Personal/.dotfiles   # or wherever you clone this repo
+git clone https://github.com/rajabilal555/.dotfiles ~/.dotfiles
+cd ~/.dotfiles
 stow -t ~ mango foot noctalia alacritty zellij fish zsh starship
 ```
 
@@ -45,7 +46,7 @@ chsh -s "$(which zsh)"
 Edit configs in `~/.config/...` as usual (they are symlinks into this repo).
 
 ```bash
-cd ~/Personal/.dotfiles
+cd ~/.dotfiles
 git status
 git diff
 git add -A && git commit -m "update mango keybinds"
@@ -55,7 +56,7 @@ git push
 ## Restow after pulling on a new machine
 
 ```bash
-cd ~/Personal/.dotfiles
+cd ~/.dotfiles
 git pull
 stow -t ~ -R mango foot noctalia alacritty zellij fish zsh starship
 ```
